@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-theme="yellow" data-size="larger">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bob's Scanner</title>
+  <meta name="description" content="Frederick County, Maryland police, fire and EMS scanner, in large high-contrast type.">
+  <meta name="theme-color" content="#000000">
+  <meta name="color-scheme" content="dark light">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <meta name="apple-mobile-web-app-title" content="Scanner">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <script>
+    // Apply saved theme and text size before first paint, so there is no flash.
+    (function () {
+      try {
+        var t = localStorage.getItem("scanner.theme");
+        var s = localStorage.getItem("scanner.size");
+        if (t === "yellow" || t === "cream") document.documentElement.dataset.theme = t;
+        if (s === "large" || s === "larger" || s === "largest") document.documentElement.dataset.size = s;
+      } catch (e) {}
+      if (document.documentElement.dataset.theme === "cream") {
+        document.querySelector('meta[name="theme-color"]').content = "#FFFBEA";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="column" id="top">
+    <header class="now">
+      <p class="status" id="status" role="status" aria-live="polite">READY</p>
+      <h1 class="station-name" id="stationName">All County</h1>
+      <p class="station-detail" id="stationDetail"></p>
+      <p class="message" id="message" aria-live="polite" hidden></p>
+    </header>
+
+    <section class="controls" aria-label="Player controls">
+      <button type="button" class="play" id="playBtn">
+        <svg class="play-icon" id="playIcon" viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+          <polygon class="shape-play" points="26,12 88,50 26,88"></polygon>
+          <rect class="shape-pause" x="20" y="14" width="22" height="72" rx="3"></rect>
+          <rect class="shape-pause" x="58" y="14" width="22" height="72" rx="3"></rect>
+        </svg>
+        <span class="play-label" id="playLabel">Play</span>
+      </button>
+
+      <button type="button" class="btn secondary" id="prevBtn">Previous station</button>
+      <button type="button" class="btn secondary" id="nextBtn">Next station</button>
+    </section>
+
+    <section class="stations" aria-labelledby="stationsHeading">
+      <h2 class="section-heading" id="stationsHeading">Stations</h2>
+      <ul class="station-list" id="stationList"></ul>
+    </section>
+
+    <section class="settings" aria-labelledby="settingsHeading">
+      <h2 class="section-heading" id="settingsHeading">Settings</h2>
+      <button type="button" class="btn outline" id="sizeBtn">Text size: Larger</button>
+      <button type="button" class="btn outline" id="themeBtn">Colors: Yellow on black</button>
+    </section>
+  </main>
+
+  <audio id="audio" preload="none"></audio>
+
+  <script src="stations.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
